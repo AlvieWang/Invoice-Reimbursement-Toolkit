@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <h1>淘宝订单截图导出器 <span id="ver" style="color:#ff5000"></span></h1>
+
+  <div id="permBanner" style="display:none;background:#fff3e0;border:1px solid #ff5000;border-radius:8px;padding:10px;margin:8px 0">
+    <b style="color:#c62828">⚠ 缺少网站访问权限</b><br>
+    <span id="permMsg" class="hint">截图需要读取网页内容。点下面按钮授权即可（新版优先申请「所有网站」权限——部分内核只有该权限才能截图），只需一次。</span><br>
+    <button id="btnGrant" style="background:#ff5000;color:#fff;border:none;border-radius:6px;padding:6px 12px;cursor:pointer;margin-top:6px">🔑 授权网站访问</button>
+  </div>
+
+  <section id="step1">
+    <h2>① 导入「订单数据.xlsx」</h2>
+    <p class="hint">来自「我的淘宝 → 已买到的宝贝 → 导出订单」的系统导出文件</p>
+    <input type="file" id="xlsxFile" accept=".xlsx,.xls" />
+    <span id="parseInfo" class="hint"></span>
+  </section>
+
+  <section id="step2" style="display:none">
+    <h2>② 筛选订单</h2>
+    <div class="toolbar">
+      <button id="btnAll">全选</button>
+      <button id="btnNone">全不选</button>
+      <button id="btnOnlyPaid">只选已付款/已发货</button>
+      <span>已选 <b id="selCount">0</b> 单，合计 <b id="selSum">0.00</b> 元</span>
+    </div>
+    <div class="toolbar">
+      <label>起止订单号：
+        <input type="text" id="orderFrom" placeholder="起始订单号" size="18" />
+        <input type="text" id="orderTo" placeholder="结束订单号" size="18" />
+        <button id="btnRange">按范围选中</button>
+      </label>
+      <span class="hint">填 Excel 里的完整订单号（含首尾两单）</span>
+    </div>
+    <div id="orderTable"></div>
+    <div class="toolbar">
+      截取范围：
+      <select id="cropMode"><option value="guess" selected>自动（四边锚点定位）</option><option value="full">内容矩形（含导航与推荐区）</option><option value="custom">自定义</option></select>
+      <span id="cropInput" style="display:none">
+        <input type="number" id="cropTop" value="0" size="3" min="0" max="100"> % ~
+        <input type="number" id="cropBottom" value="100" size="3" min="0" max="100"> %
+      </span>
+      <span class="hint">自动模式按页面锚点定位：上=状态步骤条、左=包裹标签、右=付款信息栏、下=「猜你喜欢」标题；缺锚点时回退内容容器矩形</span>
+    </div>
+    <div class="toolbar">
+      保存文件夹：<b id="saveDirName">浏览器下载目录</b>
+      <button id="btnPickDir">选任意文件夹…</button>
+    </div>
+    <div class="toolbar">
+      子文件夹：<input type="text" id="subPath" placeholder="如 报销材料/11月" size="18" />
+      <span class="hint">导出到「下载目录/子文件夹/」；要存任意磁盘路径请点上方按钮（新标签页中选择）</span>
+    </div>
+    <button id="btnStart" class="primary">③ 开始截图并导出</button>
+    <button id="btnTestSave">⬇ 测试保存</button>
+    <span class="hint">不跑截图，单独验证保存链路（会生成 测试保存.txt）</span>
+    <div class="toolbar">
+      <button id="btnPause">⏸ 暂停</button>
+      <button id="btnStop">⏹ 停止</button>
+      <span class="hint">截图开始后弹窗会关闭；届时请在订单详情页底部的悬浮控制条暂停/停止，或用 Alt+P / Alt+X</span>
+    </div>
+    <div id="progress" style="display:none">
+      <div id="progressText"></div>
+      <div id="log"></div>
+    </div>
+  </section>
+
+  <script src="vendor/xlsx.full.min.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
