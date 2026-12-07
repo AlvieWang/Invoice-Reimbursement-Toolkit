@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "淘宝订单截图导出器",
+  "version": "1.4.8",
+  "description": "筛选我的淘宝订单，自动打开订单详情页，自动定位订单内容矩形并截图（页面内悬浮条可随时暂停/停止），导出 付款记录.zip（截图包）与 付款记录.docx（图片集合），用于后续发票报销核对流程。",
+  "permissions": ["tabs", "scripting", "storage", "downloads", "unlimitedStorage", "contextMenus"],
+  "optional_permissions": ["*://*.taobao.com/*", "*://*.tmall.com/*"],
+  "optional_host_permissions": ["<all_urls>", "*://*.taobao.com/*", "*://*.tmall.com/*"],
+  "action": {
+    "default_title": "淘宝订单截图导出（点击打开面板）"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "toggle-pause": {
+      "suggested_key": { "default": "Alt+P" },
+      "description": "暂停/继续批量截图"
+    },
+    "stop-capture": {
+      "suggested_key": { "default": "Alt+X" },
+      "description": "停止批量截图"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
